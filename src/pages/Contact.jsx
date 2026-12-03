@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import SectionHeading from "../components/SectionHeading.jsx"
-import { profile } from "../content.js"
+import { nav, profile } from "../content.js"
 import { useTitle } from "../hooks/useTitle.js"
 
 const kinds = [
@@ -74,6 +74,15 @@ function promptText(known) {
   return "localhost:~ $"
 }
 
+function directLinks() {
+  const named = Object.fromEntries(profile.links.map((link) => [link.label, link.href]))
+  const rows = []
+  rows.push({ label: "email", href: `mailto:${profile.email}` })
+  if (named.GitHub) rows.push({ label: "github", href: named.GitHub, external: true })
+  if (named.LinkedIn) rows.push({ label: "linkedin", href: named.LinkedIn, external: true })
+  return rows
+}
+
 function knownBefore(step, values) {
   const index = steps.indexOf(step)
   const known = {}
@@ -85,6 +94,7 @@ function knownBefore(step, values) {
 
 export default function Contact() {
   useTitle("Contact")
+  const page = nav.find((item) => item.to === "/contact")
   const inputRef = useRef(null)
   const [login] = useState(loginStamp)
   const [values, setValues] = useState({
@@ -157,7 +167,9 @@ export default function Contact() {
 
   return (
     <div className="page">
-      <SectionHeading index="05">Contact</SectionHeading>
+      <SectionHeading index={page.index} path="contact">
+        Contact
+      </SectionHeading>
 
       <div className="term">
         <div className="term-titlebar">
@@ -290,6 +302,20 @@ export default function Contact() {
           )}
         </div>
       </div>
+
+      <ul className="direct">
+        {directLinks().map((link) => (
+          <li key={link.label}>
+            <a
+              href={link.href}
+              {...(link.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+            >
+              {link.label}
+              {link.external ? <span className="sr-only">, opens in a new tab</span> : null}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

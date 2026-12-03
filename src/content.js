@@ -22,8 +22,82 @@ export const nav = [
   { to: "/about", label: "About", index: "01" },
   { to: "/experience", label: "Experience", index: "02" },
   { to: "/projects", label: "Projects", index: "03" },
-  { to: "/resume", label: "Resume", index: "04" },
-  { to: "/contact", label: "Contact", index: "05" },
+  { to: "/services", label: "Services", index: "04" },
+  { to: "/resume", label: "Resume", index: "05" },
+  { to: "/contact", label: "Contact", index: "06" },
+]
+
+export const services = [
+  {
+    index: "01",
+    mark: "path",
+    title: "Full-stack development",
+    text: "A product from the idea to a running deploy: the database, the API, the UI, sign-in, and payments.",
+    includes: [
+      "The screens a person uses",
+      "The API those screens call",
+      "The database and the shape of the data",
+      "Sign-in, and who is allowed to do what",
+      "Payments, when the product charges for something",
+      "A deploy the team can run again",
+    ],
+    stack: "react · typescript · java · spring · node · mysql",
+  },
+  {
+    index: "02",
+    mark: "version",
+    title: "Front-end development",
+    text: "React and Next.js screens that stay fast and readable on a phone and on a desktop.",
+    includes: [
+      "A layout that holds on a phone and on a desktop",
+      "The empty, loading, and error state of each screen",
+      "Forms, lists, and the dashboard a team checks every day",
+      "React or Next.js, with Tailwind when the screen needs it",
+    ],
+    stack: "react · next.js · typescript · tailwind · html · css",
+  },
+  {
+    index: "03",
+    mark: "scan",
+    title: "Back-end development",
+    text: "REST APIs and Kafka services, with a clear data model, validation, and role-based access.",
+    includes: [
+      "REST endpoints that check the input before they save it",
+      "A data model another developer can read",
+      "Roles, so a customer and an admin are not the same person",
+      "Kafka when one payment or order has to move through several services",
+      "Spring, Node, or both, depending on what you already run",
+    ],
+    stack: "java · spring · kafka · node · hibernate · mysql · sql server",
+  },
+  {
+    index: "04",
+    mark: "device",
+    title: "SaaS product development",
+    text: "A multi-user product: accounts, roles, a dashboard, and Stripe subscriptions.",
+    includes: [
+      "An account for each person, and a way to sign in",
+      "Roles for the people who use the product",
+      "A dashboard for the work they repeat",
+      "Stripe subscriptions when someone pays to stay on",
+      "One customer's data kept apart from another's",
+    ],
+    stack: "react · node · typescript · stripe · mysql",
+  },
+  {
+    index: "05",
+    mark: "ship",
+    title: "Cloud deployment",
+    text: "The path from the repo to a running environment: GitLab CI or Jenkins, OpenShift, and the batch jobs beside the services.",
+    includes: [
+      "A pipeline from the repo to a running environment",
+      "GitLab CI or Jenkins, whichever the team already uses",
+      "OpenShift as the place the services run",
+      "The batch jobs that run beside those services",
+      "A release the team can run the next time without starting over",
+    ],
+    stack: "gitlab · jenkins · openshift · maven · github actions · datadog",
+  },
 ]
 
 export const projects = [

@@ -7,6 +7,7 @@ import Home from "./pages/Home.jsx"
 import Archive from "./pages/Archive.jsx"
 import Projects from "./pages/Projects.jsx"
 import Resume from "./pages/Resume.jsx"
+import Services from "./pages/Services.jsx"
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="experience" element={<Experience />} />
           <Route path="projects" element={<Projects />} />
+          <Route path="services" element={<Services />} />
           <Route path="archive" element={<Archive />} />
           <Route path="resume" element={<Resume />} />
           <Route path="contact" element={<Contact />} />

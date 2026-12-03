@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { archiveId } from "../components/CommandBar.jsx"
+import SectionHeading from "../components/SectionHeading.jsx"
 import { archive } from "../content.js"
 import { useTitle } from "../hooks/useTitle.js"
 
@@ -11,7 +12,7 @@ export default function Archive() {
       <p className="archive-back">
         <Link to="/projects">Projects</Link>
       </p>
-      <h1 className="archive-title">All projects</h1>
+      <SectionHeading path="archive">All projects</SectionHeading>
       <table className="catalog">
         <thead>
           <tr>

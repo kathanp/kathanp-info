@@ -5,7 +5,6 @@ import { CodePenIcon, GitHubIcon, GitLabIcon, LinkedInIcon, NpmIcon } from "./Ic
 import CommandBar from "./CommandBar.jsx"
 import Cursor from "./Cursor.jsx"
 import SignalBar from "./SignalBar.jsx"
-import StatusLine from "./StatusLine.jsx"
 
 const icons = {
   GitHub: GitHubIcon,
@@ -19,7 +18,6 @@ const footerOrder = ["GitHub", "LinkedIn", "CodePen", "GitLab", "npm"]
 
 export default function Shell() {
   const { pathname, hash } = useLocation()
-  const here = pathname === "/" ? "~" : `~${pathname}`
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -40,82 +38,68 @@ export default function Shell() {
         Skip to content
       </a>
       <header className="titlebar">
-        <p className="titlebar-path">
-          <span>kathan@localhost</span>
-          <span>:{here}</span>
-        </p>
+        <Link to="/" className="brand">
+          <span className="brand-name">{profile.name}</span>
+          <span className="brand-role">{profile.role}</span>
+        </Link>
+        <nav className="primary-nav" aria-label="files">
+          <ul>
+            {nav.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+                >
+                  <span>{item.index}</span>
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="titlebar-actions">
           <CommandBar />
           <NavLink
             to="/contact"
             className={({ isActive }) => (isActive ? "hire-button active" : "hire-button")}
           >
-            Hire me
+            ./hire_me →
           </NavLink>
         </div>
       </header>
-      <div className="workspace">
-        <aside className="rail">
-          <Link to="/" className="rail-name">
-            {profile.name}
-          </Link>
-          <p className="rail-role">{profile.role}</p>
-          <nav aria-label="Primary">
-            <p className="rail-label">files</p>
-            <ul>
-              {nav.map((item) => (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    className={({ isActive }) => (isActive ? "rail-link active" : "rail-link")}
+      <main
+        id="content"
+        className={pathname === "/" || pathname === "/about" ? "stage stage-home" : "stage"}
+        tabIndex={-1}
+      >
+        <Outlet />
+      </main>
+      <footer className="dock">
+        <SignalBar />
+        <div className="dock-end">
+          <ul className="socials">
+            {footerOrder.map((label) => {
+              const link = profile.links.find((item) => item.label === label)
+              const Icon = icons[label]
+              return (
+                <li key={label}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`${label}, opens in a new tab`}
                   >
-                    <span>{item.index}</span>
-                    {item.label.toLowerCase()}
-                  </NavLink>
+                    <Icon size={18} />
+                  </a>
                 </li>
-              ))}
-            </ul>
-          </nav>
-        </aside>
-        <div className="desk">
-          <main
-            id="content"
-            className={
-              pathname === "/" || pathname === "/about" ? "stage stage-center" : "stage"
-            }
-            tabIndex={-1}
-          >
-            <Outlet />
-          </main>
-          <footer className="dock">
-            <StatusLine />
-            <SignalBar />
-            <div className="dock-end">
-              <ul className="socials">
-                {footerOrder.map((label) => {
-                  const link = profile.links.find((item) => item.label === label)
-                  const Icon = icons[label]
-                  return (
-                    <li key={label}>
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        aria-label={`${label}, opens in a new tab`}
-                      >
-                        <Icon size={18} />
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-              <p className="copyright">
-                <Link to="/">© {new Date().getFullYear()} {profile.name}</Link>
-              </p>
-            </div>
-          </footer>
+              )
+            })}
+          </ul>
+          <p className="copyright">
+            <Link to="/">© {new Date().getFullYear()} {profile.name}</Link>
+          </p>
         </div>
-      </div>
+      </footer>
     </div>
   )
 }

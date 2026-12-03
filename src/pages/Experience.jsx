@@ -1,13 +1,16 @@
 import SectionHeading from "../components/SectionHeading.jsx"
-import { experience } from "../content.js"
+import { experience, nav } from "../content.js"
 import { useTitle } from "../hooks/useTitle.js"
 
 export default function Experience() {
   useTitle("Experience")
+  const page = nav.find((item) => item.to === "/experience")
 
   return (
     <div className="page">
-      <SectionHeading index="02">Experience</SectionHeading>
+      <SectionHeading index={page.index} path="experience">
+        Experience
+      </SectionHeading>
       <p className="lede">
         HaltPath, apiversa, fullshield, and hubvik are the tools I publish in the open. Software
         engineer at USAA in

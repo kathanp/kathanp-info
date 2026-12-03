@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import SectionHeading from "../components/SectionHeading.jsx"
 import ProjectBlock from "../components/ProjectBlock.jsx"
-import { archive, projects } from "../content.js"
+import { archive, nav, projects } from "../content.js"
 import { usePackages } from "../hooks/usePackages.js"
 import { useTitle } from "../hooks/useTitle.js"
 import { findPackage } from "../lib/packages.js"
@@ -10,14 +10,17 @@ const shown = new Set(projects.map((project) => project.name.toLowerCase()))
 
 export default function Projects() {
   useTitle("Projects")
+  const page = nav.find((item) => item.to === "/projects")
   const { packages } = usePackages()
   const tools = projects.filter((project) => !project.npm)
   const packagesOnNpm = projects.filter((project) => project.npm)
   const earlier = archive.filter((item) => !shown.has(item.name.toLowerCase()))
 
   return (
-    <div className="page">
-      <SectionHeading index="03">Projects</SectionHeading>
+    <div className="page projects-page">
+      <SectionHeading index={page.index} path="projects">
+        Projects
+      </SectionHeading>
       <p className="lede">
         Each tool is written the same way: who it is for, what it does, and what it leaves alone.
         HaltPath traces one business id across Kafka. apiversa keeps old API clients working.
