@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Full product source stays local. The live site only ships the catalog.
+100Project/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

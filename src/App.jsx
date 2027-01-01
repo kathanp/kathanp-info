@@ -8,6 +8,10 @@ import Archive from "./pages/Archive.jsx"
 import Projects from "./pages/Projects.jsx"
 import Resume from "./pages/Resume.jsx"
 import Services from "./pages/Services.jsx"
+import Industries from "./pages/Industries.jsx"
+import TemplateDemo from "./pages/TemplateDemo.jsx"
+import TemplateDetail from "./pages/TemplateDetail.jsx"
+import Templates from "./pages/Templates.jsx"
 
 export default function App() {
   return (
@@ -18,6 +22,11 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="experience" element={<Experience />} />
           <Route path="projects" element={<Projects />} />
+          <Route path="templates" element={<Templates />} />
+          <Route path="templates/:slug" element={<TemplateDetail />} />
+          <Route path="templates/:slug/demo" element={<TemplateDemo />} />
+          <Route path="industries" element={<Industries />} />
+          <Route path="industries/:slug" element={<Templates />} />
           <Route path="services" element={<Services />} />
           <Route path="archive" element={<Archive />} />
           <Route path="resume" element={<Resume />} />

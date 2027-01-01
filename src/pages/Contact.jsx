@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import SectionHeading from "../components/SectionHeading.jsx"
-import { nav, profile } from "../content.js"
+import { nav, profile, services } from "../content.js"
 import { useTitle } from "../hooks/useTitle.js"
 
 const kinds = [
@@ -11,7 +11,12 @@ const kinds = [
   { value: "Someone else", label: "other" },
 ]
 
-const steps = ["name", "email", "kind", "organization", "message"]
+const serviceOptions = services.map((service) => ({
+  value: `${service.index} ${service.title}`,
+  label: `${service.index} ${service.title}`,
+}))
+
+const steps = ["name", "email", "kind", "organization", "service", "message"]
 
 function requiresOrganization(kind) {
   return kind === "Company" || kind === "Organizer"
@@ -37,11 +42,13 @@ function question(step, values) {
     if (values.kind === "Organizer") return "What is the organization?"
     return "What is the project? Press enter to skip."
   }
+  if (step === "service") return "Which service?"
   return "What do you want to say?"
 }
 
 function shownAnswer(step, values) {
   if (step === "kind") return kinds.find((kind) => kind.value === values.kind)?.label || values.kind
+  if (step === "service") return values.service
   if (step === "organization" && !values.organization) return "skipped"
   return values[step]
 }
@@ -53,6 +60,9 @@ function check(step, text, values) {
   if (step === "organization") {
     if (requiresOrganization(values.kind) && !text) return "Add the company or organization."
     return ""
+  }
+  if (step === "service") {
+    return serviceOptions.some((service) => service.value === text) ? "" : "Choose a service."
   }
   if (text.length < 12) return "Write a short message, at least a sentence."
   return ""
@@ -102,6 +112,7 @@ export default function Contact() {
     email: "",
     organization: "",
     kind: "",
+    service: "",
     message: "",
     honey: "",
   })
@@ -124,12 +135,13 @@ export default function Contact() {
     const email = next.email.trim()
     const organization = next.organization.trim()
     const message = next.message.trim()
-    const subject = `Hire me — ${name} (${next.kind})`
+    const subject = `Hire me — ${next.service} — ${name}`
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,
       `Company, organization, or project: ${organization || "None given"}`,
       `From: ${next.kind}`,
+      `Service: ${next.service}`,
       "",
       message,
     ].join("\n")
@@ -148,6 +160,7 @@ export default function Contact() {
 
     const next = { ...values }
     if (step === "kind") next.kind = matchKind(text).value
+    else if (step === "service") next.service = text
     else next[step] = text
 
     setValues(next)
@@ -158,7 +171,7 @@ export default function Contact() {
   }
 
   function reset() {
-    setValues({ name: "", email: "", organization: "", kind: "", message: "", honey: "" })
+    setValues({ name: "", email: "", organization: "", kind: "", service: "", message: "", honey: "" })
     setCursor(0)
     setDraft("")
     setError("")
@@ -191,9 +204,9 @@ export default function Contact() {
         >
           <p className="term-boot">Last login: {login} on console</p>
           <p className="term-why">
-            One question at a time. I ask your name, an email I can reply to, who you are, and what
-            you want to say. When you finish, your mail app opens with the note filled in. You send
-            it from there, and it reaches me in {profile.location}.
+            One question at a time. I ask your name, an email I can reply to, who you are, which
+            service, and what you want to say. When you finish, your mail app opens with the note
+            filled in. You send it from there, and it reaches me in {profile.location}.
           </p>
 
           {steps.slice(0, cursor).map((id) => (
@@ -237,11 +250,12 @@ export default function Contact() {
               <p className="term-q" id="term-ask">
                 {question(step, values)}
               </p>
-              {step === "kind" ? (
-                <label className="term-line" htmlFor="term-kind">
+              {step === "kind" || step === "service" ? (
+                <label className="term-line" htmlFor={step === "kind" ? "term-kind" : "term-service"}>
                   <span className="term-prompt">{promptText(knownBefore(step, values))}</span>
                   <select
-                    id="term-kind"
+                    id={step === "kind" ? "term-kind" : "term-service"}
+                    key={step}
                     ref={inputRef}
                     className="term-select"
                     defaultValue=""
@@ -255,9 +269,9 @@ export default function Contact() {
                     <option value="" disabled>
                       choose
                     </option>
-                    {kinds.map((kind) => (
-                      <option key={kind.value} value={kind.label}>
-                        {kind.label}
+                    {(step === "kind" ? kinds : serviceOptions).map((option) => (
+                      <option key={option.value} value={option.label}>
+                        {option.label}
                       </option>
                     ))}
                   </select>

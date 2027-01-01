@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        var saved = sessionStorage.getItem("gardenlawn-demo-path");
+        if (!saved) return;
+        sessionStorage.removeItem("gardenlawn-demo-path");
+        history.replaceState(null, "", saved);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Neighborhood lawn care that gets cheaper when your neighbors join." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Lawn care</title>
+    <script type="module" crossorigin src="/demo/gardenlawn/assets/index-C9gAStYK.js"></script>
+    <link rel="stylesheet" crossorigin href="/demo/gardenlawn/assets/index-yKyEHovI.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -6,6 +6,8 @@ const files = {
   "/about": { name: "about.md", type: "markdown" },
   "/experience": { name: "experience.md", type: "markdown" },
   "/projects": { name: "projects.md", type: "markdown" },
+  "/templates": { name: "templates.md", type: "markdown" },
+  "/services": { name: "services.md", type: "markdown" },
   "/archive": { name: "archive.md", type: "markdown" },
   "/resume": { name: "resume.pdf", type: "pdf" },
   "/contact": { name: "contact", type: "zsh" },
@@ -22,7 +24,11 @@ function lineCount(root) {
 
 export default function StatusLine() {
   const { pathname } = useLocation()
-  const file = files[pathname] || { name: "readme.md", type: "markdown" }
+  const file =
+    files[pathname] ||
+    (pathname.startsWith("/templates/") || pathname.startsWith("/industries")
+      ? { name: "templates.md", type: "markdown" }
+      : { name: "readme.md", type: "markdown" })
   const [lines, setLines] = useState(0)
 
   useEffect(() => {

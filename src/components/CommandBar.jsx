@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { archive, nav, projects } from "../content.js"
+import { archive, nav, projects, templates } from "../content.js"
+import { liveDemoUrl } from "../lib/demo.js"
 
 export function archiveId(name) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")
@@ -17,6 +18,24 @@ const commands = [
     kind: "project",
     to: `/projects#${project.name}`,
   })),
+  { label: "industries", kind: "file", to: "/industries" },
+  ...templates.map((item) => ({
+    label: item.name,
+    kind: "template",
+    to: `/templates/${item.slug}`,
+  })),
+  ...templates.flatMap((item) => {
+    const demo = liveDemoUrl(item.demoUrl)
+    if (!demo) return []
+    return [
+      {
+        label: `${item.name} demo`,
+        kind: "demo",
+        to: demo,
+        external: true,
+      },
+    ]
+  }),
   ...archive
     .filter((item) => !featured.has(item.name.toLowerCase()))
     .map((item) => ({
@@ -93,6 +112,10 @@ export default function CommandBar() {
     if (!command) return
     setOpen(false)
     setQuery("")
+    if (command.external) {
+      window.open(command.to, "_blank", "noopener,noreferrer")
+      return
+    }
     navigate(command.to)
   }
 

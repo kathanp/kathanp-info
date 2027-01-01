@@ -8,7 +8,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "demo:storefront": "node scripts/build-storefront-demo.mjs",
+    "build": "node scripts/build-storefront-demo.mjs && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
