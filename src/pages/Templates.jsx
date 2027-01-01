@@ -203,35 +203,33 @@ export default function Templates() {
                     <Link to={`/templates/${item.slug}`} className="template-card-shot">
                       <img className="template-shot" src={item.preview} alt={item.previewAlt} />
                     </Link>
-                    <div className="template-card-body">
-                      <p className="template-kicker">
-                        {itemIndustry?.label} · {item.category}
-                      </p>
-                      <div className="template-card-top">
-                        <h2>
-                          <Link to={`/templates/${item.slug}`}>{item.name}</Link>
-                        </h2>
-                        <p className="template-price">${item.price}</p>
-                      </div>
-                      <p className="template-blurb">{item.blurb}</p>
-                      <p className="template-meta">
-                        {item.aka} · {item.stack.join(" · ")}
-                      </p>
-                      <div className="template-card-actions">
-                        {preview ? (
-                          <a
-                            className="hire-button"
-                            href={preview}
-                            target="_blank"
-                            rel="noreferrer noopener"
-                          >
-                            Live Preview
-                          </a>
-                        ) : null}
-                        <Link className="line-button" to={`/templates/${item.slug}`}>
-                          View item
-                        </Link>
-                      </div>
+                    <p className="template-kicker">
+                      {itemIndustry?.label} · {item.category}
+                    </p>
+                    <div className="template-card-top">
+                      <h2>
+                        <Link to={`/templates/${item.slug}`}>{item.name}</Link>
+                      </h2>
+                      <p className="template-price">${item.price}</p>
+                    </div>
+                    <p className="template-blurb">{item.blurb}</p>
+                    <p className="template-meta">
+                      {item.aka} · {item.stack.join(" · ")}
+                    </p>
+                    <div className="template-card-actions">
+                      {preview ? (
+                        <a
+                          className="hire-button"
+                          href={preview}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                        >
+                          Live Preview
+                        </a>
+                      ) : null}
+                      <Link className="line-button" to={`/templates/${item.slug}`}>
+                        View item
+                      </Link>
                     </div>
                   </article>
                 )

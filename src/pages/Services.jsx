@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import SectionHeading from "../components/SectionHeading.jsx"
-import { nav, services } from "../content.js"
+import { nav, services, servicesDelivery, servicesFollowNote, servicesIntro } from "../content.js"
 import { useTitle } from "../hooks/useTitle.js"
 
 export default function Services() {
@@ -9,20 +9,21 @@ export default function Services() {
 
   return (
     <div className="page services-page">
-      <SectionHeading index={page.index} path="services">
-        Services
-      </SectionHeading>
-      <p className="lede">
-        Work a company can hire. Each card says what the work is, and what is included.
-      </p>
+      <div className="services-head">
+        <SectionHeading index={page.index} path="services">
+          Services
+        </SectionHeading>
+        <p className="lede">
+          {servicesIntro} {servicesDelivery}
+        </p>
+      </div>
       <div className="service-bench">
         {services.map((service) => (
-          <article className="service" key={service.index}>
+          <article className="service" key={service.title}>
             <div className="service-body">
-              <p className="service-index">{service.index}</p>
               <h2>{service.title}</h2>
               <p className="service-text">{service.text}</p>
-              <p className="service-label">Included</p>
+              <p className="service-price">From ${service.price.toLocaleString("en-US")}</p>
               <ul className="service-includes">
                 {service.includes.map((item) => (
                   <li key={item}>{item}</li>
@@ -33,9 +34,12 @@ export default function Services() {
           </article>
         ))}
       </div>
-      <p className="follow">
-        <Link to="/contact">Start with one of these</Link>
-      </p>
+      <div className="service-close">
+        <p className="service-follow-note">{servicesFollowNote}</p>
+        <p className="follow">
+          <Link to="/contact">Start with one of these</Link>
+        </p>
+      </div>
     </div>
   )
 }
